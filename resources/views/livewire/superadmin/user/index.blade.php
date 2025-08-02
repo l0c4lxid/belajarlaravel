@@ -61,16 +61,16 @@
                                 placeholder="Cari berdasarkan nama atau email...">
                         </div>
                     </div>
-                    <div class="table-responsif">
+                    <div class="table-responsive">
                         <table class="table table-hover">
-                            <thead></thead>
-                            <tr>
-                                <th scope="col">No</th>
-                                <th scope="col">Nama</th>
-                                <th scope="col">Email</th>
-                                <th scope="col">Role</th>
-                                <th scope="col">Aksi</th>
-                            </tr>
+                            <thead>
+                                <tr>
+                                    <th scope="col">No</th>
+                                    <th scope="col">Nama</th>
+                                    <th scope="col">Email</th>
+                                    <th scope="col">Role</th>
+                                    <th scope="col">Aksi</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 @foreach ($user as $item)
@@ -85,11 +85,13 @@
                                         @endif
                                         <td>
                                             <button wire:click="edit({{ $item->id }})" class="btn btn-sm btn-warning"
-                                                data-toggle="modal" data-target="#editModal"><i
-                                                    class="fas fa-edit"></i></button>
+                                                data-toggle="modal" data-target="#editModal">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
                                             <button wire:click="confirm({{ $item->id }})" class="btn btn-sm btn-danger"
-                                                data-toggle="modal" data-target="#deleteModal"><i
-                                                    class="fas fa-trash"></i></button>
+                                                data-toggle="modal" data-target="#deleteModal">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
                                         </td>
                                     </tr>
                                 @endforeach
@@ -97,6 +99,7 @@
                         </table>
                         {{ $user->links() }}
                     </div>
+
                 </div>
             </div>
         </section>
